@@ -2,611 +2,599 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Minik Kalpler 4-6 Yaş Kur'an Kursu. Sevgi, oyun ve değerler eğitimiyle minik kalplere eşlik ediyoruz.">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Minik Kalpler | 4-6 Yaş Kur'an Kursu">
-<meta property="og:description" content="Sevgiyle öğreniyor, oyunla keşfediyor, güzel değerlerle büyüyoruz.">
-<title>Minik Kalpler | 4-6 Yaş Kur'an Kursu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süper Dinozor Oyunu</title>
 
 <style>
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-:root {
-    --pink: #f7cbd7;
-    --dark-pink: #d9799a;
-    --title-pink: #b96584;
-    --green: #789c83;
-    --cream: #fffaf0;
-    --soft-pink-bg: #f8e9ed;
-    --dark: #46594a;
-    --muted: #6c7a6e;
-    --white: #ffffff;
-}
+* { box-sizing: border-box; }
 
 body {
-    font-family: 'Trebuchet MS', sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-    line-height: 1.7;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #eef2f3;
+  color: #263238;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-:focus-visible {
-    outline: 3px solid var(--dark-pink);
-    outline-offset: 2px;
+h1 { margin: 20px 0 8px; }
+
+#stats {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 15px;
 }
 
-header {
-    background: rgba(255, 250, 240, 0.96);
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+#game {
+  position: relative;
+  width: 94%;
+  max-width: 900px;
+  height: 320px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-bottom: 6px solid #555;
+  background: linear-gradient(#8ed6ff, #e5f8ff);
+  transition: background 1s;
+  touch-action: none;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--dark-pink);
-    text-decoration: none;
+#game.night {
+  background: linear-gradient(#101b40, #34466e);
 }
 
-.logo span {
-    display: block;
-    font-size: 12px;
-    font-weight: normal;
-    color: var(--green);
+#sun {
+  position: absolute;
+  top: 30px;
+  right: 80px;
+  font-size: 40px;
 }
 
-nav {
-    display: flex;
-    gap: 22px;
+#clouds {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  font-size: 30px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: clouds 18s linear infinite;
 }
 
-nav a {
-    text-decoration: none;
-    color: var(--dark);
-    font-weight: bold;
-    transition: color 0.25s ease;
+@keyframes clouds {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
 }
 
-nav a:hover {
-    color: var(--dark-pink);
+#ground {
+  position: absolute;
+  bottom: 0;
+  height: 5px;
+  width: 100%;
+  background: #777;
 }
 
-.menu-btn {
-    display: none;
-    border: none;
-    background: none;
-    font-size: 27px;
-    color: var(--dark);
-    cursor: pointer;
+#dino {
+  position: absolute;
+  bottom: 5px;
+  left: 55px;
+  font-size: 52px;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
 }
 
-.hero {
-    min-height: 580px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 20px;
-    background: linear-gradient(135deg, #fce3e9, #fff8e8, #e3f0e5);
+#dino.run {
+  animation: run .18s infinite alternate;
 }
 
-.hero-content {
-    max-width: 850px;
+@keyframes run {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
 }
 
-.hero-decoration {
-    font-size: 45px;
-    margin-bottom: 15px;
+.obstacle {
+  position: absolute;
+  bottom: 5px;
+  font-size: 43px;
+  width: 50px;
+  height: 52px;
+  line-height: 52px;
+  text-align: center;
+  pointer-events: none;
 }
 
-.hero h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    color: var(--title-pink);
-    line-height: 1.2;
-    margin-bottom: 20px;
+#message {
+  position: absolute;
+  top: 95px;
+  width: 100%;
+  font-size: 25px;
+  font-weight: bold;
+  z-index: 5;
+  line-height: 1.6;
+  padding: 0 10px;
 }
 
-.hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 22px;
+  background: #263238;
+  color: white;
+  font-size: 17px;
+  margin: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.btn {
-    display: inline-block;
-    background: var(--dark-pink);
-    color: var(--white);
-    padding: 13px 28px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.25s ease, background-color 0.25s ease;
+button:active {
+  transform: scale(.96);
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    background: #bd6484;
+#jump {
+  background: #159447;
+  min-width: 180px;
 }
 
-section {
-    padding: 80px 8%;
+#nightBtn {
+  background: #3949ab;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
+#help {
+  font-size: 14px;
+  color: #555;
+  margin: 12px;
 }
 
-.section-title h2 {
-    font-size: 34px;
-    color: var(--title-pink);
-    margin-bottom: 6px;
+body.night-mode #help {
+  color: #ddd;
 }
 
-.section-title p {
-    color: var(--muted);
-}
+@media (max-width: 500px) {
+  h1 { font-size: 25px; }
 
-.about {
-    background: var(--white);
-}
+  #game { height: 280px; }
 
-.about-content {
-    max-width: 850px;
-    margin: auto;
-    text-align: center;
-    font-size: 18px;
-}
+  #message { font-size: 21px; }
 
-.about-content p + p {
-    margin-top: 18px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.card {
-    background: var(--white);
-    border-radius: 22px;
-    padding: 30px 22px;
-    text-align: center;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    transition: transform 0.25s ease;
-    border-bottom: 5px solid var(--pink);
-}
-
-.card:hover {
-    transform: translateY(-6px);
-}
-
-.card .icon {
-    font-size: 45px;
-    margin-bottom: 12px;
-}
-
-.card h3 {
-    color: var(--title-pink);
-    margin-bottom: 10px;
-}
-
-.program {
-    background: var(--soft-pink-bg);
-}
-
-.activities {
-    background: var(--cream);
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.gallery-item {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 35px 15px;
-    text-align: center;
-    font-size: 55px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
-}
-
-.gallery-item p {
-    margin-top: 10px;
-    font-size: 16px;
-    color: var(--dark);
-    font-weight: bold;
-}
-
-.blog {
-    background: var(--soft-pink-bg);
-}
-
-.blog-card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
-}
-
-.blog-card h3 {
-    color: var(--title-pink);
-    margin-bottom: 10px;
-}
-
-.contact {
-    background: var(--white);
-}
-
-.contact-container {
-    max-width: 650px;
-    margin: auto;
-}
-
-form {
-    display: grid;
+  #stats {
     gap: 15px;
-}
+    font-size: 16px;
+  }
 
-input, textarea {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #ead5dc;
-    border-radius: 12px;
-    font: inherit;
-    color: var(--dark);
-    background: var(--cream);
-    outline: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-input:focus, textarea:focus {
-    border-color: var(--dark-pink);
-    background: var(--white);
-}
-
-textarea {
-    min-height: 130px;
-    resize: vertical;
-}
-
-#formStatus {
-    margin-top: 15px;
-    font-weight: bold;
-    min-height: 24px;
-}
-
-footer {
-    text-align: center;
-    background: var(--green);
-    color: var(--white);
-    padding: 35px 15px;
-}
-
-footer h2 {
-    font-size: 22px;
-    margin-bottom: 6px;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-.heart {
-    color: #ffcfdd;
-}
-
-@media (max-width: 800px) {
-    .menu-btn {
-        display: block;
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: var(--cream);
-        flex-direction: column;
-        padding: 25px;
-        gap: 16px;
-        text-align: center;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    section {
-        padding: 60px 6%;
-    }
-
-    .hero {
-        min-height: 500px;
-    }
+  button {
+    padding: 13px 15px;
+    font-size: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <a href="#anasayfa" class="logo">
-        🌸 Minik Kalpler
-        <span>4-6 Yaş Kur'an Kursu</span>
-    </a>
+<h1>🦖 Süper Dinozor</h1>
 
-    <button type="button" class="menu-btn" id="menuBtn"
-    aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button>
+<div id="stats">
+  <span id="score">Puan: 0</span>
+  <span id="record">Rekor: 0</span>
+</div>
 
-    <nav id="nav" aria-label="Ana menü">
-        <a href="#anasayfa">Ana Sayfa</a>
-        <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#egitim">Eğitimlerimiz</a>
-        <a href="#etkinlikler">Etkinlikler</a>
-        <a href="#blog">Blog</a>
-        <a href="#iletisim">İletişim</a>
-    </nav>
-</header>
+<div id="game">
+  <div id="sun">☀️</div>
+  <div id="clouds">☁️　 ☁️　 ☁️</div>
 
-<section class="hero" id="anasayfa">
-    <div class="hero-content">
-        <div class="hero-decoration" aria-hidden="true">🌙 ⭐ 🌸</div>
-        <h1>Minik Kalpler'e<br>Hoş Geldiniz!</h1>
+  <div id="message">
+    DİNOZOR OYUNU<br>
+    Başlamak için BAŞLA!
+  </div>
 
-        <p>
-            Sevgiyle öğreniyor, oyunla keşfediyor,
-            güzel değerlerle büyüyoruz.
-        </p>
+  <div id="dino">🦖</div>
+  <div id="ground"></div>
+</div>
 
-        <a href="#hakkimizda" class="btn">
-            Bizi Tanıyın 💗
-        </a>
-    </div>
-</section>
+<button onclick="startGame()">
+  ▶ BAŞLA / YENİDEN OYNA
+</button>
 
-<section class="about" id="hakkimizda">
-    <div class="section-title">
-        <h2>🌷 Hakkımızda</h2>
-        <p>Minik kalplere sevgiyle dokunuyoruz.</p>
-    </div>
+<button id="jump" onclick="jump()">
+  ⬆ ZIPLA
+</button>
 
-    <div class="about-content">
-        <p>
-            Minik Kalpler 4-6 Yaş Kur'an Kursu olarak
-            çocuklarımızın sevgi, saygı, paylaşma ve
-            güzel ahlak değerleriyle yetişmelerini
-            önemsiyoruz.
-        </p>
+<button id="nightBtn" onclick="toggleNight()">
+  🌙 Gece / Gündüz
+</button>
 
-        <p>
-            Oyunlar, hikâyeler, etkinlikler ve yaş
-            gruplarına uygun çalışmalarla çocuklarımızın
-            öğrenme yolculuğuna eşlik ediyoruz.
-        </p>
-    </div>
-</section>
-
-<section class="program" id="egitim">
-    <div class="section-title">
-        <h2>📚 Eğitimlerimiz</h2>
-        <p>Her gün yeni bir güzellik öğreniyoruz.</p>
-    </div>
-
-    <div class="cards">
-        <div class="card">
-            <div class="icon" aria-hidden="true">📖</div>
-            <h3>Kur'an-ı Kerim</h3>
-            <p>Yaşlarına uygun şekilde Kur'an sevgisi
-            ve temel dini bilgilerle tanışma.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon" aria-hidden="true">🤲</div>
-            <h3>Dua Öğreniyorum</h3>
-            <p>Günlük duaları ve güzel alışkanlıkları
-            tanıma.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon" aria-hidden="true">💚</div>
-            <h3>Değerler Eğitimi</h3>
-            <p>Sevgi, saygı, merhamet ve paylaşma
-            bilinci kazanma.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon" aria-hidden="true">🎨</div>
-            <h3>Sanat Etkinlikleri</h3>
-            <p>Boyama, kesme, yapıştırma ve
-            eğlenceli el işleri.</p>
-        </div>
-    </div>
-</section>
-
-<section class="activities" id="etkinlikler">
-    <div class="section-title">
-        <h2>🎈 Etkinliklerimiz</h2>
-        <p>Öğrenirken eğleniyoruz!</p>
-    </div>
-
-    <div class="gallery-grid">
-        <div class="gallery-item">
-            <span aria-hidden="true">🎨</span>
-            <p>Boyama Etkinlikleri</p>
-        </div>
-
-        <div class="gallery-item">
-            <span aria-hidden="true">🧩</span>
-            <p>Eğitici Oyunlar</p>
-        </div>
-
-        <div class="gallery-item">
-            <span aria-hidden="true">🌙</span>
-            <p>Değerler Eğitimi</p>
-        </div>
-
-        <div class="gallery-item">
-            <span aria-hidden="true">🌼</span>
-            <p>Doğa Etkinlikleri</p>
-        </div>
-
-        <div class="gallery-item">
-            <span aria-hidden="true">📚</span>
-            <p>Hikâye Saati</p>
-        </div>
-
-        <div class="gallery-item">
-            <span aria-hidden="true">🎁</span>
-            <p>Özel Gün Etkinlikleri</p>
-        </div>
-    </div>
-</section>
-
-<section class="blog" id="blog">
-    <div class="section-title">
-        <h2>📝 Minik Kalpler Blog</h2>
-        <p>Velilerimiz için güzel bilgiler.</p>
-    </div>
-
-    <div class="cards">
-        <article class="blog-card">
-            <h3>Çocuklarda Sevgi Eğitimi</h3>
-            <p>
-                Sevgi, çocukların gelişiminde en önemli
-                duygulardan biridir. Onlara sevgiyle
-                yaklaşmak öğrenme süreçlerini destekler.
-            </p>
-        </article>
-
-        <article class="blog-card">
-            <h3>Oyunla Öğrenmenin Önemi</h3>
-            <p>
-                Oyunlar çocukların keşfetmesine,
-                düşünmesine ve yeni beceriler
-                kazanmasına yardımcı olur.
-            </p>
-        </article>
-
-        <article class="blog-card">
-            <h3>Güzel Ahlakın Önemi</h3>
-            <p>
-                Paylaşmak, yardımlaşmak ve
-                saygılı olmak küçük yaşlarda
-                kazanılan değerler arasındadır.
-            </p>
-        </article>
-    </div>
-</section>
-
-<section class="contact" id="iletisim">
-    <div class="section-title">
-        <h2>📞 Bize Ulaşın</h2>
-        <p>Sizleri de Minik Kalpler ailesine bekliyoruz.</p>
-    </div>
-
-    <div class="contact-container">
-        <form id="contactForm">
-            <input type="text" id="parentName"
-            placeholder="Veli adı soyadı" autocomplete="name" required>
-
-            <input type="tel" id="phone"
-            placeholder="Telefon numarası (örn. 05XX XXX XX XX)" autocomplete="tel" required>
-
-            <textarea id="message"
-            placeholder="Mesajınız..." required></textarea>
-
-            <button type="submit" class="btn">
-                WhatsApp ile Gönder 💚
-            </button>
-        </form>
-
-        <p id="formStatus" role="status" aria-live="polite"></p>
-    </div>
-</section>
-
-<footer>
-    <h2>🌸 Minik Kalpler Kur'an Kursu</h2>
-    <p>Sevgiyle öğreniyor, neşeyle büyüyoruz.</p>
-    <p>© <span id="year"></span> Minik Kalpler. Tüm hakları saklıdır.</p>
-    <p>Sevgiyle hazırlandı <span class="heart" aria-hidden="true">♥</span></p>
-</footer>
+<div id="help">
+  Bilgisayar: SPACE veya ↑ tuşu ile zıpla.<br>
+  Telefon: ZIPLA tuşuna veya oyun alanına dokun.
+</div>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const nav = document.getElementById("nav");
+"use strict";
 
-menuBtn.addEventListener("click", () => {
-    const opened = nav.classList.toggle("active");
-    menuBtn.setAttribute("aria-expanded", String(opened));
-    menuBtn.setAttribute("aria-label", opened ? "Menüyü kapat" : "Menüyü aç");
-});
+const game = document.getElementById("game");
+const dino = document.getElementById("dino");
+const message = document.getElementById("message");
+const scoreEl = document.getElementById("score");
+const recordEl = document.getElementById("record");
+const sun = document.getElementById("sun");
 
-document.querySelectorAll("#nav a").forEach(link => {
-    link.addEventListener("click", () => {
-        nav.classList.remove("active");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Menüyü aç");
-    });
-});
+let running = false;
+let jumping = false;
 
-document.getElementById("year").textContent = new Date().getFullYear();
+let score = 0;
+let speed = 6;
+let velocity = 0;
+let jumpHeight = 0;
 
-const contactForm = document.getElementById("contactForm");
-const formStatus = document.getElementById("formStatus");
+let obstacles = [];
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+let lastTime = 0;
+let spawnTimer = 0;
+let nextSpawn = 85;
 
-    const name = document.getElementById("parentName").value.trim();
-    const rawPhone = document.getElementById("phone").value.trim();
-    const cleanPhone = rawPhone.replace(/[^\d+]/g, "");
-    const message = document.getElementById("message").value.trim();
+let animation = null;
+let night = false;
+let gameSession = 0;
 
-    // BURAYA KURSUN WHATSAPP NUMARASINI YAZ (Örnek: 905321234567)
-    const whatsappNumber = "905XXXXXXXXX";
+const gravity = 0.8;
+const jumpPower = 16;
+const maxSpeed = 13;
 
-    if (!/^90\d{10}$/.test(whatsappNumber)) {
-        formStatus.style.color = "#b96584";
-        formStatus.textContent = "Lütfen önce kod içerisindeki WhatsApp numarasını (905XXXXXXXXX formatında) güncelleyin.";
-        return;
+let record = 0;
+
+// Rekoru güvenli yükle
+try {
+  const saved = Number(localStorage.getItem("dinoRecord"));
+
+  if (Number.isSafeInteger(saved) && saved >= 0) {
+    record = saved;
+  }
+} catch(e) {
+  record = 0;
+}
+
+function updateStats() {
+  scoreEl.textContent = "Puan: " + score;
+  recordEl.textContent = "Rekor: " + record;
+}
+
+// Tek ses bağlamı kullan
+let audioContext = null;
+
+function sound(frequency, duration) {
+  try {
+    const AudioClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioClass) return;
+
+    if (!audioContext) {
+      audioContext = new AudioClass();
     }
 
-    const text =
-        "Merhaba Minik Kalpler Kur'an Kursu!\n\n" +
-        "Veli: " + name + "\n" +
-        "Telefon: " + cleanPhone + "\n" +
-        "Mesaj: " + message;
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
 
-    const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
 
-    formStatus.style.color = "#46594a";
-    formStatus.textContent = "WhatsApp penceresi açılıyor...";
-    window.open(url, "_blank", "noopener,noreferrer");
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(
+      0.07,
+      audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+
+  } catch(e) {}
+}
+
+// Oyunu başlat
+function startGame() {
+
+  // Önceki animasyonu tamamen durdur
+  running = false;
+  gameSession++;
+
+  if (animation !== null) {
+    cancelAnimationFrame(animation);
+    animation = null;
+  }
+
+  // Eski engelleri temizle
+  obstacles.forEach(o => o.el.remove());
+  obstacles = [];
+
+  // Değerleri sıfırla
+  running = true;
+  jumping = false;
+
+  score = 0;
+  speed = 6;
+
+  velocity = 0;
+  jumpHeight = 0;
+
+  spawnTimer = 0;
+  nextSpawn = 85;
+  lastTime = 0;
+
+  dino.style.bottom = "5px";
+  dino.style.transform = "";
+  dino.classList.add("run");
+
+  message.style.display = "none";
+
+  updateStats();
+
+  const currentSession = gameSession;
+
+  animation = requestAnimationFrame(
+    timestamp => loop(timestamp, currentSession)
+  );
+}
+
+// Zıplama
+function jump() {
+
+  if (!running) {
+    startGame();
+    return;
+  }
+
+  if (jumping) return;
+
+  jumping = true;
+  velocity = jumpPower;
+
+  sound(500, 0.12);
+}
+
+// Engel oluştur
+function createObstacle() {
+
+  const el = document.createElement("div");
+
+  el.className = "obstacle";
+
+  el.textContent =
+    Math.random() < 0.25 ? "🌵" : "🌲";
+
+  game.appendChild(el);
+
+  obstacles.push({
+    el: el,
+    x: game.clientWidth
+  });
+}
+
+// Çarpışma kontrolü
+function checkCollision(dinoRect, obstacleRect) {
+
+  return (
+    dinoRect.right > obstacleRect.left &&
+    dinoRect.left < obstacleRect.right &&
+    dinoRect.bottom > obstacleRect.top &&
+    dinoRect.top < obstacleRect.bottom
+  );
+}
+
+// Oyun döngüsü
+function loop(timestamp, session) {
+
+  if (!running || session !== gameSession) return;
+
+  if (!lastTime) lastTime = timestamp;
+
+  const delta = Math.min(
+    (timestamp - lastTime) / 16.67,
+    2
+  );
+
+  lastTime = timestamp;
+
+  // Zıplama fiziği
+  if (jumping) {
+
+    jumpHeight += velocity * delta;
+    velocity -= gravity * delta;
+
+    if (jumpHeight <= 0) {
+
+      jumpHeight = 0;
+      jumping = false;
+      velocity = 0;
+    }
+
+    dino.style.bottom = (5 + jumpHeight) + "px";
+  }
+
+  // Engel oluşturma
+  spawnTimer += delta;
+
+  if (spawnTimer >= nextSpawn) {
+
+    createObstacle();
+
+    spawnTimer = 0;
+
+    // Engeller arasındaki mesafeyi dengeli tut
+    nextSpawn =
+      85 + Math.random() * 30 + (speed - 6) * 2;
+  }
+
+  // Dinozorun çarpışma alanı
+  const gameHeight = game.clientHeight;
+
+  const dinoRect = {
+    left: 67,
+    right: 103,
+
+    top:
+      gameHeight - 5 - jumpHeight - 52 + 12,
+
+    bottom:
+      gameHeight - 5 - jumpHeight - 8
+  };
+
+  // Engelleri hareket ettir
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+
+    const o = obstacles[i];
+
+    o.x -= speed * delta;
+
+    o.el.style.left = o.x + "px";
+
+    const obstacleRect = {
+      left: o.x + 8,
+      right: o.x + 42,
+
+      top: gameHeight - 5 - 52 + 10,
+
+      bottom: gameHeight - 5
+    };
+
+    // Çarpışma kontrolü
+    if (checkCollision(dinoRect, obstacleRect)) {
+
+      gameOver();
+      return;
+    }
+
+    // Engel ekrandan çıktı
+    if (o.x < -60) {
+
+      o.el.remove();
+      obstacles.splice(i, 1);
+
+      score += 10;
+
+      // Hız kademeli artar
+      speed = Math.min(
+        maxSpeed,
+        6 + score / 100
+      );
+
+      updateStats();
+    }
+  }
+
+  if (running && session === gameSession) {
+
+    animation = requestAnimationFrame(
+      t => loop(t, session)
+    );
+  }
+}
+
+// Oyun bitti
+function gameOver() {
+
+  if (!running) return;
+
+  running = false;
+  jumping = false;
+
+  velocity = 0;
+  jumpHeight = 0;
+
+  dino.style.bottom = "5px";
+  dino.classList.remove("run");
+
+  if (animation !== null) {
+    cancelAnimationFrame(animation);
+    animation = null;
+  }
+
+  sound(120, 0.35);
+
+  // Rekor güncelle
+  if (score > record) {
+
+    record = score;
+
+    try {
+      localStorage.setItem(
+        "dinoRecord",
+        String(record)
+      );
+    } catch(e) {}
+  }
+
+  updateStats();
+
+  message.innerHTML =
+    "💥 OYUN BİTTİ!<br>" +
+    "Skorun: " + score +
+    "<br>Tekrar oynamak için BAŞLA!";
+
+  message.style.display = "block";
+}
+
+// Gece gündüz
+function toggleNight() {
+
+  night = !night;
+
+  game.classList.toggle("night", night);
+
+  document.body.classList.toggle(
+    "night-mode",
+    night
+  );
+
+  sun.textContent = night ? "🌙" : "☀️";
+}
+
+// Klavye kontrolü
+document.addEventListener("keydown", e => {
+
+  if (
+    e.code === "Space" ||
+    e.code === "ArrowUp"
+  ) {
+
+    e.preventDefault();
+
+    if (e.repeat) return;
+
+    jump();
+  }
 });
+
+// Oyun alanına dokunma
+game.addEventListener("pointerdown", e => {
+
+  if (
+    e.target === game ||
+    e.target.id === "clouds" ||
+    e.target.id === "ground"
+  ) {
+    jump();
+  }
+});
+
+// Başlangıç
+updateStats();
+
 </script>
 
 </body>
