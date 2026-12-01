@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Minik Kalpler 4-6 Yaş Kur'an Kursu. Sevgi, oyun ve değerler eğitimiyle minik kalplere eşlik ediyoruz.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Minik Kalpler | 4-6 Yaş Kur'an Kursu">
+<meta property="og:description" content="Sevgiyle öğreniyor, oyunla keşfediyor, güzel değerlerle büyüyoruz.">
+<title>Minik Kalpler | 4-6 Yaş Kur'an Kursu</title>
+
+<style>
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #f7cbd7;
+    --dark-pink: #d9799a;
+    --title-pink: #b96584;
+    --green: #789c83;
+    --cream: #fffaf0;
+    --soft-pink-bg: #f8e9ed;
+    --dark: #46594a;
+    --muted: #6c7a6e;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+:focus-visible {
+    outline: 3px solid var(--dark-pink);
+    outline-offset: 2px;
+}
+
+header {
+    background: rgba(255, 250, 240, 0.96);
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--dark-pink);
+    text-decoration: none;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    transition: color 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 27px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #fce3e9, #fff8e8, #e3f0e5);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-decoration {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: var(--title-pink);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--dark-pink);
+    color: var(--white);
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #bd6484;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--title-pink);
+    margin-bottom: 6px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.about {
+    background: var(--white);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+.about-content p + p {
+    margin-top: 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease;
+    border-bottom: 5px solid var(--pink);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--title-pink);
+    margin-bottom: 10px;
+}
+
+.program {
+    background: var(--soft-pink-bg);
+}
+
+.activities {
+    background: var(--cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 35px 15px;
+    text-align: center;
+    font-size: 55px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.gallery-item p {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.blog {
+    background: var(--soft-pink-bg);
+}
+
+.blog-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.blog-card h3 {
+    color: var(--title-pink);
+    margin-bottom: 10px;
+}
+
+.contact {
+    background: var(--white);
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+form {
+    display: grid;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ead5dc;
+    border-radius: 12px;
+    font: inherit;
+    color: var(--dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--dark-pink);
+    background: var(--white);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#formStatus {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+footer {
+    text-align: center;
+    background: var(--green);
+    color: var(--white);
+    padding: 35px 15px;
+}
+
+footer h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+.heart {
+    color: #ffcfdd;
+}
+
+@media (max-width: 800px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        padding: 25px;
+        gap: 16px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#anasayfa" class="logo">
+        🌸 Minik Kalpler
+        <span>4-6 Yaş Kur'an Kursu</span>
+    </a>
+
+    <button type="button" class="menu-btn" id="menuBtn"
+    aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button>
+
+    <nav id="nav" aria-label="Ana menü">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#egitim">Eğitimlerimiz</a>
+        <a href="#etkinlikler">Etkinlikler</a>
+        <a href="#blog">Blog</a>
+        <a href="#iletisim">İletişim</a>
+    </nav>
+</header>
+
+<section class="hero" id="anasayfa">
+    <div class="hero-content">
+        <div class="hero-decoration" aria-hidden="true">🌙 ⭐ 🌸</div>
+        <h1>Minik Kalpler'e<br>Hoş Geldiniz!</h1>
+
+        <p>
+            Sevgiyle öğreniyor, oyunla keşfediyor,
+            güzel değerlerle büyüyoruz.
+        </p>
+
+        <a href="#hakkimizda" class="btn">
+            Bizi Tanıyın 💗
+        </a>
+    </div>
+</section>
+
+<section class="about" id="hakkimizda">
+    <div class="section-title">
+        <h2>🌷 Hakkımızda</h2>
+        <p>Minik kalplere sevgiyle dokunuyoruz.</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            Minik Kalpler 4-6 Yaş Kur'an Kursu olarak
+            çocuklarımızın sevgi, saygı, paylaşma ve
+            güzel ahlak değerleriyle yetişmelerini
+            önemsiyoruz.
+        </p>
+
+        <p>
+            Oyunlar, hikâyeler, etkinlikler ve yaş
+            gruplarına uygun çalışmalarla çocuklarımızın
+            öğrenme yolculuğuna eşlik ediyoruz.
+        </p>
+    </div>
+</section>
+
+<section class="program" id="egitim">
+    <div class="section-title">
+        <h2>📚 Eğitimlerimiz</h2>
+        <p>Her gün yeni bir güzellik öğreniyoruz.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon" aria-hidden="true">📖</div>
+            <h3>Kur'an-ı Kerim</h3>
+            <p>Yaşlarına uygun şekilde Kur'an sevgisi
+            ve temel dini bilgilerle tanışma.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon" aria-hidden="true">🤲</div>
+            <h3>Dua Öğreniyorum</h3>
+            <p>Günlük duaları ve güzel alışkanlıkları
+            tanıma.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon" aria-hidden="true">💚</div>
+            <h3>Değerler Eğitimi</h3>
+            <p>Sevgi, saygı, merhamet ve paylaşma
+            bilinci kazanma.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Sanat Etkinlikleri</h3>
+            <p>Boyama, kesme, yapıştırma ve
+            eğlenceli el işleri.</p>
+        </div>
+    </div>
+</section>
+
+<section class="activities" id="etkinlikler">
+    <div class="section-title">
+        <h2>🎈 Etkinliklerimiz</h2>
+        <p>Öğrenirken eğleniyoruz!</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <span aria-hidden="true">🎨</span>
+            <p>Boyama Etkinlikleri</p>
+        </div>
+
+        <div class="gallery-item">
+            <span aria-hidden="true">🧩</span>
+            <p>Eğitici Oyunlar</p>
+        </div>
+
+        <div class="gallery-item">
+            <span aria-hidden="true">🌙</span>
+            <p>Değerler Eğitimi</p>
+        </div>
+
+        <div class="gallery-item">
+            <span aria-hidden="true">🌼</span>
+            <p>Doğa Etkinlikleri</p>
+        </div>
+
+        <div class="gallery-item">
+            <span aria-hidden="true">📚</span>
+            <p>Hikâye Saati</p>
+        </div>
+
+        <div class="gallery-item">
+            <span aria-hidden="true">🎁</span>
+            <p>Özel Gün Etkinlikleri</p>
+        </div>
+    </div>
+</section>
+
+<section class="blog" id="blog">
+    <div class="section-title">
+        <h2>📝 Minik Kalpler Blog</h2>
+        <p>Velilerimiz için güzel bilgiler.</p>
+    </div>
+
+    <div class="cards">
+        <article class="blog-card">
+            <h3>Çocuklarda Sevgi Eğitimi</h3>
+            <p>
+                Sevgi, çocukların gelişiminde en önemli
+                duygulardan biridir. Onlara sevgiyle
+                yaklaşmak öğrenme süreçlerini destekler.
+            </p>
+        </article>
+
+        <article class="blog-card">
+            <h3>Oyunla Öğrenmenin Önemi</h3>
+            <p>
+                Oyunlar çocukların keşfetmesine,
+                düşünmesine ve yeni beceriler
+                kazanmasına yardımcı olur.
+            </p>
+        </article>
+
+        <article class="blog-card">
+            <h3>Güzel Ahlakın Önemi</h3>
+            <p>
+                Paylaşmak, yardımlaşmak ve
+                saygılı olmak küçük yaşlarda
+                kazanılan değerler arasındadır.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="contact" id="iletisim">
+    <div class="section-title">
+        <h2>📞 Bize Ulaşın</h2>
+        <p>Sizleri de Minik Kalpler ailesine bekliyoruz.</p>
+    </div>
+
+    <div class="contact-container">
+        <form id="contactForm">
+            <input type="text" id="parentName"
+            placeholder="Veli adı soyadı" autocomplete="name" required>
+
+            <input type="tel" id="phone"
+            placeholder="Telefon numarası (örn. 05XX XXX XX XX)" autocomplete="tel" required>
+
+            <textarea id="message"
+            placeholder="Mesajınız..." required></textarea>
+
+            <button type="submit" class="btn">
+                WhatsApp ile Gönder 💚
+            </button>
+        </form>
+
+        <p id="formStatus" role="status" aria-live="polite"></p>
+    </div>
+</section>
+
+<footer>
+    <h2>🌸 Minik Kalpler Kur'an Kursu</h2>
+    <p>Sevgiyle öğreniyor, neşeyle büyüyoruz.</p>
+    <p>© <span id="year"></span> Minik Kalpler. Tüm hakları saklıdır.</p>
+    <p>Sevgiyle hazırlandı <span class="heart" aria-hidden="true">♥</span></p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+    const opened = nav.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", String(opened));
+    menuBtn.setAttribute("aria-label", opened ? "Menüyü kapat" : "Menüyü aç");
+});
+
+document.querySelectorAll("#nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Menüyü aç");
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("parentName").value.trim();
+    const rawPhone = document.getElementById("phone").value.trim();
+    const cleanPhone = rawPhone.replace(/[^\d+]/g, "");
+    const message = document.getElementById("message").value.trim();
+
+    // BURAYA KURSUN WHATSAPP NUMARASINI YAZ (Örnek: 905321234567)
+    const whatsappNumber = "905XXXXXXXXX";
+
+    if (!/^90\d{10}$/.test(whatsappNumber)) {
+        formStatus.style.color = "#b96584";
+        formStatus.textContent = "Lütfen önce kod içerisindeki WhatsApp numarasını (905XXXXXXXXX formatında) güncelleyin.";
+        return;
+    }
+
+    const text =
+        "Merhaba Minik Kalpler Kur'an Kursu!\n\n" +
+        "Veli: " + name + "\n" +
+        "Telefon: " + cleanPhone + "\n" +
+        "Mesaj: " + message;
+
+    const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+
+    formStatus.style.color = "#46594a";
+    formStatus.textContent = "WhatsApp penceresi açılıyor...";
+    window.open(url, "_blank", "noopener,noreferrer");
+});
+</script>
+
+</body>
+</html>
